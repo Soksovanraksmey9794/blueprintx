@@ -1223,6 +1223,44 @@ html[lang="km"] .proof-table th {
   pointer-events: none;
 }
 
+.cert-visual-img {
+  padding: 0;
+  background: #0F172A;
+}
+
+.cert-visual-img::after {
+  display: none;
+}
+
+.cert-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform var(--transition-base);
+}
+
+.cert-card:hover .cert-real-img {
+  transform: scale(1.04);
+}
+
+.lightbox-stage-img {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox-real-img {
+  max-height: 68vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  display: block;
+}
+
 .cert-top-row {
   display: flex;
   align-items: center;

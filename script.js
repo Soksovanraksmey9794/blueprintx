@@ -359,17 +359,22 @@
      ----------------------------------------------------------------------- */
   const PROOF_RECORDS = [
     {
-      id: 'BPX-2026-014',
-      date: '2026-11-28',
-      category: 'payout',
-      milestone: { en: 'Bi-Weekly Payout Withdrawal', km: 'ការដកប្រាក់ចំណេញប្រចាំ ២ សប្តាហ៍' },
-      account: '$100,000 Funded Account',
-      result: '+$4,280.00',
-      status: 'verified',
-      drawdown: '1.8%',
-      rr: '1 : 3.2',
-      chartPath: 'M0,52 L28,48 L52,38 L78,42 L106,24 L132,28 L160,12 L192,16 L220,6'
+      iid: 'FP-PHASE1-2026',
+    date: '2026-06-10',
+    category: 'challenge',
+    milestone: {
+      en: 'FundingPips Phase One Passed',
+      km: 'ជាប់ FundingPips ដំណាក់កាលទី ១'
     },
+    account: 'Evaluation Stage • Sovandara S',
+    result: 'Phase 1 Passed',
+    status: 'passed',
+    image: '2.png',
+    verifiedLabel: {
+      en: 'Verified Certificate • FundingPips',
+      km: 'វិញ្ញាបនបត្រពិត • FundingPips'
+    }
+  },
     {
       id: 'BPX-2026-011',
       date: '2026-11-04',
@@ -767,9 +772,12 @@
     const showcase = PROOF_RECORDS.slice(0, 4);
     gallery.innerHTML = showcase.map((item, idx) => {
       const status = getStatusMeta(item.status);
-      return `
-        <button type="button" class="cert-card" data-open-lightbox="${idx}" aria-label="${escapeHtml(item.milestone[currentLang])}">
-          <div class="cert-visual">
+      const visualMarkup = item.image
+        ? `<div class="cert-visual cert-visual-img">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.milestone[currentLang])}" class="cert-real-img" loading="lazy" />
+            <span class="cert-zoom-hint" aria-hidden="true"><i data-lucide="zoom-in"></i></span>
+          </div>`
+        : `<div class="cert-visual">
             <div class="cert-top-row">
               <span>BLUEPRINTX</span>
               <span class="cert-seal"><i data-lucide="shield-check"></i></span>
@@ -780,7 +788,11 @@
             </div>
             ${buildEquitySvg(item.chartPath, `card-${idx}`)}
             <span class="cert-zoom-hint" aria-hidden="true"><i data-lucide="zoom-in"></i></span>
-          </div>
+          </div>`;
+
+      return `
+        <button type="button" class="cert-card" data-open-lightbox="${idx}" aria-label="${escapeHtml(item.milestone[currentLang])}">
+          ${visualMarkup}
           <div class="cert-footer">
             <div class="cert-title">${escapeHtml(item.milestone[currentLang])}</div>
             <div class="cert-meta tabular-nums">${escapeHtml(item.date)} • ${escapeHtml(status.label)}</div>
@@ -819,9 +831,24 @@
     const record = PROOF_RECORDS[currentLightboxIndex];
     if (!record) return;
     const status = getStatusMeta(record.status);
+    const stage = document.getElementById('lightboxStage');
 
     document.getElementById('lightboxTitle').textContent = record.milestone[currentLang];
-    document.getElementById('lightboxStage').innerHTML = `
+
+    if (record.image) {
+      stage.classList.add('lightbox-stage-img');
+      stage.innerHTML = `
+        <img src="${escapeHtml(record.image)}" alt="${escapeHtml(record.milestone[currentLang])}" class="lightbox-real-img" />
+      `;
+      document.getElementById('lightboxMeta').innerHTML = `
+        <span>${escapeHtml(t('modal.lbDate'))}: <strong class="tabular-nums">${escapeHtml(record.date)}</strong> • ${escapeHtml(record.account)}</span>
+        <span>${escapeHtml((record.verifiedLabel && record.verifiedLabel[currentLang]) || status.label)}</span>
+      `;
+      return;
+    }
+
+    stage.classList.remove('lightbox-stage-img');
+    stage.innerHTML = `
       <div class="lightbox-cert-header">
         <span class="lightbox-brand">BLUEPRINTX // PROOF CERTIFICATE</span>
         <span class="lightbox-id">${escapeHtml(record.id)}</span>
