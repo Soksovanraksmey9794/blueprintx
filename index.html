@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blueprintx — Structured trading education, market analysis, mentorship, and verified proof led by Sok Sovandara. Master the markets with discipline and risk control." />
+  <meta property="og:title" content="Blueprintx | Structured Trading Education & Community" />
+  <meta property="og:description" content="Master market structure, risk management, and trading psychology with Blueprintx. Join the community on Telegram." />
+  <title>Blueprintx — Trade With Structure. Win With Discipline.</title>
+
+  <!-- Prevent theme/language flash on initial load -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('blueprintx_theme');
+        var savedLang = localStorage.getItem('blueprintx_lang');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        if (savedLang === 'km' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter (English) & Kantumruy Pro (Khmer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand" aria-label="Blueprintx Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 21V15M15 21V10M21 21V13M23 9L15 15L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23" cy="9" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">Blueprint<span class="brand-accent">x</span></span>
+      </a>
+
+      <!-- Desktop Center Nav -->
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="#proof" class="nav-link" data-i18n="nav.proof">Proof &amp; Results</a>
+        <a href="#lessons" class="nav-link" data-i18n="nav.lessons">Free Lessons</a>
+        <a href="#membership" class="nav-link" data-i18n="nav.membership">Membership</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="header-actions">
+        <!-- Bilingual Switcher -->
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="km" aria-pressed="false">ខ្មែរ</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+
+        <!-- Primary Header CTA -->
+        <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta">
+          <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span data-i18n="nav.join">Join Telegram</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" class="icon-menu-open"></i>
+          <i data-lucide="x" class="icon-menu-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#home" class="mobile-link" data-i18n="nav.home">Home</a>
+      <a href="#proof" class="mobile-link" data-i18n="nav.proof">Proof &amp; Results</a>
+      <a href="#lessons" class="mobile-link" data-i18n="nav.lessons">Free Lessons</a>
+      <a href="#membership" class="mobile-link" data-i18n="nav.membership">Membership</a>
+      <a href="#about" class="mobile-link" data-i18n="nav.about">About</a>
+      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <div class="mobile-controls">
+        <div class="lang-switch" role="group" aria-label="Mobile language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="km" aria-pressed="false">ខ្មែរ</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Toggle light or dark mode">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+      </div>
+      <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+        <i data-lucide="send"></i>
+        <span data-i18n="nav.join">Join Telegram</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Blueprintx Trading Hub • Led by Sok Sovandara</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Master the Markets With <span class="text-gradient">Structure</span> &amp; Discipline.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Risk management first, clear execution second, psychology always. Join a focused trading community built around real frameworks, daily market bias, and transparent proof.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <span data-i18n="hero.ctaPrimary">Join Blueprintx Community</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="#proof" class="btn btn-secondary btn-lg">
+              <i data-lucide="shield-check"></i>
+              <span data-i18n="hero.ctaSecondary">View Proof &amp; Results</span>
+            </a>
+          </div>
+
+          <div class="hero-micro-note">
+            <i data-lucide="check-circle-2"></i>
+            <span data-i18n="hero.microNote">Direct mentorship access via Telegram (@sovandarasok) • Bilingual EN &amp; ខ្មែរ</span>
+          </div>
+        </div>
+
+        <!-- Framed Video / Media Showcase Container -->
+        <div class="hero-media reveal reveal-delay-1">
+          <div class="media-frame">
+            <div class="media-chrome" aria-hidden="true">
+              <div class="chrome-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="chrome-title">BLUEPRINTX // INTRO BRIEFING</div>
+              <div class="chrome-status">
+                <span class="live-dot"></span> HD 1080P
+              </div>
+            </div>
+            <button type="button" class="media-screen" id="heroVideoTrigger" aria-label="Play Blueprintx introduction video">
+              <img src="assets/hero-showcase.jpg" alt="Blueprintx trading workspace and market structure display" class="media-img" loading="eager" />
+              <div class="media-overlay"></div>
+              <div class="play-button-wrap">
+                <span class="play-ring" aria-hidden="true"></span>
+                <span class="play-btn" aria-hidden="true">
+                  <i data-lucide="play"></i>
+                </span>
+              </div>
+              <div class="media-caption">
+                <span class="media-caption-label" data-i18n="hero.videoLabel">Watch Overview</span>
+                <span class="media-caption-title" data-i18n="hero.videoTitle">How the Blueprintx Execution Model Works</span>
+                <span class="media-caption-meta">03:45 • EN / ខ្មែរ</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Stats Bar -->
+      <div class="container reveal reveal-delay-2">
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-value tabular-nums"><span class="counter" data-target="1850">0</span>+</div>
+            <div class="stat-label" data-i18n="stats.members">Active Community Members</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <div class="stat-value tabular-nums"><span class="counter" data-target="42">0</span>+</div>
+            <div class="stat-label" data-i18n="stats.funded">Funded Certificates</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <div class="stat-value tabular-nums"><span class="counter" data-target="68">0</span>%</div>
+            <div class="stat-label" data-i18n="stats.winRate">Avg. Tracked Win Rate*</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <div class="stat-value tabular-nums"><span class="counter" data-target="5">0</span>+ <span class="stat-unit" data-i18n="stats.yrsUnit">Yrs</span></div>
+            <div class="stat-label" data-i18n="stats.experience">Live Market Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Blueprintx Method Strip (Inspired by zenn28 sequential layout) -->
+      <div class="container reveal reveal-delay-2">
+        <div class="method-strip">
+          <div class="method-header">
+            <span class="method-kicker" data-i18n="method.kicker">THE BLUEPRINTX METHOD</span>
+            <span class="method-sub" data-i18n="method.sub">A repeatable 6-step execution sequence built to eliminate guesswork.</span>
+          </div>
+          <div class="method-steps">
+            <div class="method-step">
+              <span class="step-num tabular-nums">01</span>
+              <span class="step-name" data-i18n="method.s1">HTF Bias</span>
+            </div>
+            <i data-lucide="chevron-right" class="step-arrow" aria-hidden="true"></i>
+            <div class="method-step">
+              <span class="step-num tabular-nums">02</span>
+              <span class="step-name" data-i18n="method.s2">Structure</span>
+            </div>
+            <i data-lucide="chevron-right" class="step-arrow" aria-hidden="true"></i>
+            <div class="method-step">
+              <span class="step-num tabular-nums">03</span>
+              <span class="step-name" data-i18n="method.s3">Liquidity</span>
+            </div>
+            <i data-lucide="chevron-right" class="step-arrow" aria-hidden="true"></i>
+            <div class="method-step">
+              <span class="step-num tabular-nums">04</span>
+              <span class="step-name" data-i18n="method.s4">POI Entry</span>
+            </div>
+            <i data-lucide="chevron-right" class="step-arrow" aria-hidden="true"></i>
+            <div class="method-step">
+              <span class="step-num tabular-nums">05</span>
+              <span class="step-name" data-i18n="method.s5">Risk Cap</span>
+            </div>
+            <i data-lucide="chevron-right" class="step-arrow" aria-hidden="true"></i>
+            <div class="method-step">
+              <span class="step-num tabular-nums">06</span>
+              <span class="step-name" data-i18n="method.s6">Journal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROOF & ACHIEVEMENTS SECTION
+         ========================================================= -->
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">
+            <i data-lucide="award"></i>
+            <span data-i18n="proof.tag">Proof &amp; Track Record</span>
+          </span>
+          <h2 class="section-title" data-i18n="proof.title">Milestones, Payouts &amp; Verified Proof</h2>
+          <p class="section-desc" data-i18n="proof.desc">
+            Transparent logs of funded evaluations, payout withdrawals, and execution discipline. Click any row or certificate to inspect the full proof preview.
+          </p>
+        </div>
+
+        <!-- Filterable Milestone / Payout Table -->
+        <div class="card table-card reveal">
+          <div class="table-toolbar">
+            <div class="filter-pills" id="proofFilters" role="tablist" aria-label="Filter track record">
+              <button type="button" class="pill active" data-filter="all" role="tab" aria-selected="true" data-i18n="proof.filterAll">All Records</button>
+              <button type="button" class="pill" data-filter="payout" role="tab" aria-selected="false" data-i18n="proof.filterPayout">Payouts</button>
+              <button type="button" class="pill" data-filter="funded" role="tab" aria-selected="false" data-i18n="proof.filterFunded">Funded</button>
+              <button type="button" class="pill" data-filter="challenge" role="tab" aria-selected="false" data-i18n="proof.filterChallenge">Evaluations</button>
+            </div>
+            <div class="sample-note" data-i18n="proof.sampleNote">
+              *Illustrative demo entries — swap with live verified statements
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="proof-table">
+              <thead>
+                <tr>
+                  <th data-i18n="proof.colDate">Date</th>
+                  <th data-i18n="proof.colMilestone">Milestone / Account</th>
+                  <th data-i18n="proof.colResult">Result / Payout</th>
+                  <th data-i18n="proof.colStatus">Status</th>
+                  <th class="th-action" data-i18n="proof.colProof">Proof</th>
+                </tr>
+              </thead>
+              <tbody id="proofTableBody">
+                <!-- Populated dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Certificates & Trading Screenshots Gallery -->
+        <div class="sub-block-header reveal">
+          <h3 class="sub-block-title" data-i18n="proof.galleryTitle">Certificates &amp; Execution Screenshots</h3>
+          <p class="sub-block-desc" data-i18n="proof.galleryDesc">Click any certificate or chart card to open full-resolution lightbox view.</p>
+        </div>
+
+        <div class="gallery-grid reveal" id="proofGallery">
+          <!-- Populated dynamically by script.js with crisp SVG/HTML certificates & lightbox zoom -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FREE LESSONS / MARKET IDEAS SECTION
+         ========================================================= -->
+    <section class="section section-alt" id="lessons">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">
+            <i data-lucide="book-open"></i>
+            <span data-i18n="lessons.tag">Free Education Hub</span>
+          </span>
+          <h2 class="section-title" data-i18n="lessons.title">Free Lessons &amp; Market Ideas</h2>
+          <p class="section-desc" data-i18n="lessons.desc">
+            Start building your foundation at zero cost. Explore core frameworks across market structure, risk sizing, psychology, and weekly outlook breakdowns.
+          </p>
+        </div>
+
+        <!-- Lesson Filter Tabs -->
+        <div class="tabs-bar reveal" id="lessonFilters" role="tablist" aria-label="Filter lessons by category">
+          <button type="button" class="tab-btn active" data-category="all" role="tab" aria-selected="true" data-i18n="lessons.catAll">All</button>
+          <button type="button" class="tab-btn" data-category="structure" role="tab" aria-selected="false" data-i18n="lessons.catStructure">Market Structure</button>
+          <button type="button" class="tab-btn" data-category="risk" role="tab" aria-selected="false" data-i18n="lessons.catRisk">Risk Management</button>
+          <button type="button" class="tab-btn" data-category="psychology" role="tab" aria-selected="false" data-i18n="lessons.catPsychology">Psychology</button>
+          <button type="button" class="tab-btn" data-category="outlook" role="tab" aria-selected="false" data-i18n="lessons.catOutlook">Weekly Outlook</button>
+        </div>
+
+        <!-- Responsive Lesson Cards Grid -->
+        <div class="lessons-grid reveal" id="lessonsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MEMBERSHIP / PRICING TIERS SECTION
+         ========================================================= -->
+    <section class="section" id="membership">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">
+            <i data-lucide="layers"></i>
+            <span data-i18n="membership.tag">Community &amp; Mentorship</span>
+          </span>
+          <h2 class="section-title" data-i18n="membership.title">Choose Your Blueprint Path</h2>
+          <p class="section-desc" data-i18n="membership.desc">
+            Whether you are learning the fundamentals or scaling into funded accounts, pick the level of structure and direct coaching that fits your goals.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Free Community -->
+          <article class="card pricing-card reveal">
+            <div class="pricing-head">
+              <span class="tier-label" data-i18n="membership.t1Label">Starter</span>
+              <h3 class="tier-name" data-i18n="membership.t1Name">Free Community</h3>
+              <p class="tier-desc" data-i18n="membership.t1Desc">Start learning with structured weekly bias and disciplined market discussions.</p>
+              <div class="tier-price tabular-nums">
+                <span class="price-main" data-i18n="membership.t1Price">Free</span>
+                <span class="price-sub" data-i18n="membership.t1Period">Forever access</span>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><i data-lucide="check"></i><span data-i18n="membership.t1f1">Public Blueprintx Telegram channel</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t1f2">Weekly macro &amp; XAUUSD/FX bias</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t1f3">Beginner market structure guides</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t1f4">Risk calculator &amp; checklist PDF</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t1f5">Open Q&amp;A community announcements</span></li>
+            </ul>
+
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+              <span data-i18n="membership.t1Cta">Join Free Telegram</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </article>
+
+          <!-- Tier 2: Pro Blueprint (Highlighted / Most Popular) -->
+          <article class="card pricing-card pricing-featured reveal reveal-delay-1">
+            <div class="popular-badge">
+              <i data-lucide="sparkles"></i>
+              <span data-i18n="membership.popular">Most Popular</span>
+            </div>
+
+            <div class="pricing-head">
+              <span class="tier-label tier-label-accent" data-i18n="membership.t2Label">Complete System</span>
+              <h3 class="tier-name" data-i18n="membership.t2Name">Pro Blueprint</h3>
+              <p class="tier-desc" data-i18n="membership.t2Desc">Full step-by-step curriculum, daily high-probability setups, and private peer group.</p>
+              <div class="tier-price tabular-nums">
+                <span class="price-main" data-i18n="membership.t2Price">Contact</span>
+                <span class="price-sub" data-i18n="membership.t2Period">Ask on Telegram for cohort rates</span>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f1">Everything in Free Community</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f2">Full structured Blueprintx video curriculum</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f3">Daily HTF bias &amp; London/NY session plans</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f4">Private Pro group access &amp; chart breakdowns</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f5">Weekly live recap &amp; trade journal reviews</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t2f6">Funded account evaluation blueprint</span></li>
+            </ul>
+
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              <span data-i18n="membership.t2Cta">Enroll via Telegram</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </article>
+
+          <!-- Tier 3: 1-on-1 Mentorship / VIP -->
+          <article class="card pricing-card reveal reveal-delay-2">
+            <div class="pricing-head">
+              <span class="tier-label" data-i18n="membership.t3Label">Private Coaching</span>
+              <h3 class="tier-name" data-i18n="membership.t3Name">1-on-1 Mentorship / VIP</h3>
+              <p class="tier-desc" data-i18n="membership.t3Desc">Direct coaching with Sok Sovandara tailored to your schedule, strategy, and execution gaps.</p>
+              <div class="tier-price tabular-nums">
+                <span class="price-main" data-i18n="membership.t3Price">Limited</span>
+                <span class="price-sub" data-i18n="membership.t3Period">Few seats open per month</span>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><i data-lucide="check"></i><span data-i18n="membership.t3f1">Everything in Pro Blueprint</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t3f2">Direct 1-on-1 coaching with Sok Sovandara</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t3f3">Personalized trade &amp; journal audits</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t3f4">Live private execution &amp; Q&amp;A sessions</span></li>
+              <li><i data-lucide="check"></i><span data-i18n="membership.t3f5">Custom risk plan for personal/funded capital</span></li>
+            </ul>
+
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+              <span data-i18n="membership.t3Cta">Contact Mentor</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT / FOUNDER STORY SECTION
+         ========================================================= -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Portrait Column -->
+          <div class="about-portrait-col reveal">
+            <div class="portrait-frame">
+              <img src="image.png" alt="Sok Sovandara — Founder and Lead Mentor of Blueprintx" class="portrait-img" loading="lazy" />
+              <div class="portrait-gradient" aria-hidden="true"></div>
+              <div class="portrait-badge">
+                <div class="portrait-name">Sok Sovandara</div>
+                <div class="portrait-role" data-i18n="about.role">Founder &amp; Lead Mentor • Blueprintx</div>
+              </div>
+              <div class="portrait-handle">
+                <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="send"></i> @sovandarasok
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story Column -->
+          <div class="about-copy-col reveal reveal-delay-1">
+            <span class="section-tag">
+              <i data-lucide="compass"></i>
+              <span data-i18n="about.tag">Our Story &amp; Philosophy</span>
+            </span>
+
+            <h2 class="section-title about-title" data-i18n="about.title">Built on Process, Not Hype.</h2>
+
+            <p class="about-text" data-i18n="about.p1">
+              Blueprintx was founded by Sok Sovandara after years of navigating volatile markets, blown expectations, and noisy retail advice. The turning point wasn't finding a secret indicator—it was building a written, repeatable blueprint rooted in higher-timeframe clarity and strict risk control.
+            </p>
+            <p class="about-text" data-i18n="about.p2">
+              Today, Blueprintx serves ambitious Cambodian and international traders with honest education in both English and Khmer—focusing on skill development, emotional composure, and long-term capital preservation over quick promises.
+            </p>
+
+            <blockquote class="philosophy-quote">
+              <p data-i18n="about.quote">“Your job as a trader is not to predict every candle. Your job is to protect your downside, execute your plan when probabilities align, and stay disciplined enough to let time do the work.”</p>
+              <footer>— Sok Sovandara, Blueprintx</footer>
+            </blockquote>
+
+            <div class="values-grid">
+              <div class="value-item">
+                <div class="value-icon"><i data-lucide="shield"></i></div>
+                <div>
+                  <h4 data-i18n="about.v1Title">Risk First</h4>
+                  <p data-i18n="about.v1Desc">Capital preservation precedes every entry setup and target.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon"><i data-lucide="target"></i></div>
+                <div>
+                  <h4 data-i18n="about.v2Title">Clarity &amp; Structure</h4>
+                  <p data-i18n="about.v2Desc">Simple, rule-based market bias that eliminates emotional guessing.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon"><i data-lucide="eye"></i></div>
+                <div>
+                  <h4 data-i18n="about.v3Title">Full Transparency</h4>
+                  <p data-i18n="about.v3Desc">Both wins and losses are reviewed openly to sharpen execution.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon"><i data-lucide="users"></i></div>
+                <div>
+                  <h4 data-i18n="about.v4Title">Accountability</h4>
+                  <p data-i18n="about.v4Desc">A focused peer environment committed to continuous improvement.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOCIAL LINKS & CONTACT / REGISTRATION SECTION
+         ========================================================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Info & Socials -->
+          <div class="contact-info reveal">
+            <span class="section-tag">
+              <i data-lucide="message-square"></i>
+              <span data-i18n="contact.tag">Get in Touch</span>
+            </span>
+            <h2 class="section-title" data-i18n="contact.title">Ready to Build Your Trading Blueprint?</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Submit your details to request cohort information, mentorship availability, or free community guidance. For the fastest reply, message Sok Sovandara directly on Telegram.
+            </p>
+
+            <!-- Direct Telegram Card -->
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="card telegram-direct-card">
+              <div class="tg-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+              </div>
+              <div class="tg-card-text">
+                <span class="tg-card-label" data-i18n="contact.tgLabel">Direct Telegram Contact</span>
+                <span class="tg-card-handle">t.me/sovandarasok</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="tg-card-arrow"></i>
+            </a>
+
+            <!-- Social Links Bar -->
+            <div class="social-block">
+              <div class="social-label" data-i18n="contact.socialLabel">Connect on Social Platforms</div>
+              <div class="social-links">
+                <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  </svg>
+                  <span>Telegram</span>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                  <span>YouTube</span>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="card form-card reveal reveal-delay-1">
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="fullName" data-i18n="form.nameLabel">Full Name</label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="form.namePlaceholder" placeholder="e.g. sok sovandara" required />
+                <span class="field-error" id="errorName" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactHandle" data-i18n="form.handleLabel">Telegram Handle or Email</label>
+                <input type="text" id="contactHandle" name="contactHandle" data-i18n-placeholder="form.handlePlaceholder" placeholder="@yourusername or email@example.com" required />
+                <span class="field-error" id="errorHandle" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="experienceLevel" data-i18n="form.expLabel">Trading Experience Level</label>
+                <select id="experienceLevel" name="experienceLevel" required>
+                  <option value="" disabled selected data-i18n="form.expPlaceholder">Select your current level</option>
+                  <option value="beginner" data-i18n="form.expBeginner">Beginner (0–6 months)</option>
+                  <option value="intermediate" data-i18n="form.expIntermediate">Intermediate (6 months – 2 years)</option>
+                  <option value="advanced" data-i18n="form.expAdvanced">Experienced (2+ years / Seeking funded scale)</option>
+                </select>
+                <span class="field-error" id="errorExp" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="messageText" data-i18n="form.msgLabel">Message or Goal</label>
+                <textarea id="messageText" name="messageText" rows="4" data-i18n-placeholder="form.msgPlaceholder" placeholder="Tell us what you want to achieve (e.g. Pro Blueprint, 1-on-1 mentorship, risk management)..." required></textarea>
+                <span class="field-error" id="errorMsg" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg">
+                <i data-lucide="send"></i>
+                <span data-i18n="form.submit">Submit Request</span>
+              </button>
+            </form>
+
+            <!-- Success State (Hidden until validated submission) -->
+            <div class="form-success" id="formSuccess" hidden>
+              <div class="success-icon">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <h3 data-i18n="form.successTitle">Registration Details Ready!</h3>
+              <p data-i18n="form.successDesc">
+                Thank you for reaching out to Blueprintx. To confirm your spot immediately, send a quick message directly to Sok Sovandara on Telegram.
+              </p>
+              <div class="success-summary" id="successSummary"></div>
+              <div class="success-actions">
+                <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+                  <i data-lucide="send"></i>
+                  <span data-i18n="form.successCta">Message @sovandarasok on Telegram</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-block" id="resetFormBtn" data-i18n="form.reset">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="Blueprintx Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 21V15M15 21V10M21 21V13M23 9L15 15L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="23" cy="9" r="2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">Blueprint<span class="brand-accent">x</span></span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Structured trading education, market frameworks, and disciplined community mentorship.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#proof" data-i18n="nav.proof">Proof &amp; Results</a>
+          <a href="#lessons" data-i18n="nav.lessons">Free Lessons</a>
+          <a href="#membership" data-i18n="nav.membership">Membership</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="footer-cta">
+          <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <i data-lucide="send"></i>
+            <span>@sovandarasok</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <i data-lucide="alert-triangle"></i>
+        <p data-i18n="footer.disclaimer">
+          <strong>Risk Disclaimer:</strong> Trading foreign exchange, commodities (including XAUUSD), indices, and leveraged financial products carries substantial risk of loss and is not suitable for every investor. All content, market ideas, and educational resources shared by Blueprintx are for educational and informational purposes only and do not constitute financial, investment, or licensed advisory services. Past performance or illustrative records do not guarantee future results.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 Blueprintx. All rights reserved.</span>
+        <span class="footer-credit" data-i18n="footer.builtWith">Founded by Sok Sovandara • Pure Web Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALS (Video Preview, Proof Lightbox, Lesson Reader)
+       ========================================================= -->
+
+  <!-- Video Showcase Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="videoModalTitle" data-i18n="modal.videoTitle">Blueprintx Intro Briefing</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="videoModal" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="video-placeholder-box">
+          <img src="assets/hero-showcase.jpg" alt="Video preview placeholder" />
+          <div class="video-placeholder-overlay">
+            <div class="vp-icon"><i data-lucide="video"></i></div>
+            <h4 data-i18n="modal.videoReady">Intro Video Slot Ready</h4>
+            <p data-i18n="modal.videoHint">Embed your YouTube, Vimeo, or MP4 briefing video here directly inside index.html. Until then, join the live Telegram channel for free breakdowns.</p>
+            <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i data-lucide="send"></i>
+              <span data-i18n="modal.joinTg">Watch Free Breakdowns on Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof / Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Proof Preview</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn" id="lightboxPrev" aria-label="Previous item">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button type="button" class="icon-btn" id="lightboxNext" aria-label="Next item">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          <button type="button" class="icon-btn modal-close" data-close-modal="lightboxModal" aria-label="Close lightbox">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="lightbox-stage" id="lightboxStage"></div>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson Preview Modal -->
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle" hidden>
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <span class="lesson-cat-badge" id="lessonModalBadge">Category</span>
+        <button type="button" class="icon-btn modal-close" data-close-modal="lessonModal" aria-label="Close lesson">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body lesson-modal-body">
+        <h3 id="lessonModalTitle">Lesson Title</h3>
+        <div class="lesson-modal-meta" id="lessonModalMeta"></div>
+        <div class="lesson-modal-visual" id="lessonModalVisual"></div>
+        <p class="lesson-modal-intro" id="lessonModalIntro"></p>
+        <div class="lesson-takeaways">
+          <h4 data-i18n="modal.takeaways">Key Takeaways</h4>
+          <ul id="lessonModalList"></ul>
+        </div>
+        <div class="lesson-modal-cta">
+          <a href="https://t.me/sovandarasok" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            <i data-lucide="send"></i>
+            <span data-i18n="modal.lessonCta">Get Full Breakdown on Telegram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
